@@ -6,8 +6,8 @@ import random
 import string
 
 # board = random.choices(string.ascii_lowercase, weights=[
-#     8, 2, 3, 4, 12, 2, 2, 6, 7, 1, 1, 4, 2,   # a–m
-#     7, 8, 2, 1, 6, 6, 9, 3, 1, 2, 1, 2, 1     # n–z
+#     8, 2, 3, 4, 12, 2, 2, 6, 7, 1, 1, 4, 2,
+#     7, 8, 2, 1, 6, 6, 9, 3, 1, 2, 1, 2, 1
 # ], k=25)
 
 print("Enter Grid Dimensions\n")
@@ -102,7 +102,7 @@ def solver(board):
         
     for letters in x:
         helper(letters, trie, [], [])
-    return words_list
+    return list(words_list)
 
-print_scores(*score(list(solver(board))))
+print_scores(*score(solver(board)))
 
