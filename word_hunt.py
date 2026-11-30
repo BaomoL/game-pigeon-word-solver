@@ -1,16 +1,10 @@
 from trie import create_trie
 from score import score, print_scores
+from samples import test_board
 
-# for testing random boards
-import random
-import string
+print("Word Hunt Solver\n\nUse '#' for Pigeon Plus Boards")
 
-# board = random.choices(string.ascii_lowercase, weights=[
-#     8, 2, 3, 4, 12, 2, 2, 6, 7, 1, 1, 4, 2,
-#     7, 8, 2, 1, 6, 6, 9, 3, 1, 2, 1, 2, 1
-# ], k=25)
-
-print("Enter Grid Dimensions\n")
+print("\nEnter Grid Dimensions\n")
 
 column_num = input("Columns: ")
 while not column_num.isdigit():
@@ -31,7 +25,7 @@ rows = []
 for row_number in range(row_num):
     row = input(f'Row {row_number+1}: ').lower()
 
-    while not (row.isalpha() and len(row) == column_num):
+    while not (row.replace('#', '').isalpha() and len(row) == column_num):
         row = input('Try again: ').lower()
 
     rows.append(row)

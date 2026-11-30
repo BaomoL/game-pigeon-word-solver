@@ -1,14 +1,8 @@
 from trie import create_trie
 from score import score, print_scores
+from samples import test_board
 
-# for testing random boards
-import random
-import string
-
-# board = random.choices(string.ascii_lowercase, weights=[
-#     8, 2, 3, 4, 12, 2, 2, 6, 7, 1, 1, 4, 2,
-#     7, 8, 2, 1, 6, 6, 9, 3, 1, 2, 1, 2, 1
-# ], k=6)
+print("Anagrams Solver\n")
 
 length = input("Enter Board Length: ")
 

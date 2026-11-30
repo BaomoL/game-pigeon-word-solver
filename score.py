@@ -49,6 +49,4 @@ def print_scores(total_score, score_per_length, organized_list):
         print(f'total: {len(words)}')
         print(f'worth: {score_per_length[length] // len(words)}')
         print(f'total worth: {score_per_length[length]}\n')
-        for word in words:
-            print(word)
-        print()
+        print(', '.join(words) + '\n')

@@ -11,7 +11,7 @@ if os.path.exists(self_provided):
 else:
     word_list_path = enable_path
 
-print(f'Using word list: {os.path.basename(word_list_path)}')
+print(f'Using word list: {os.path.basename(word_list_path)}\n')
 
 with open(word_list_path, 'r') as f:
     dictionary = f.read().split()
