@@ -13,9 +13,9 @@ with mss.mss() as sct:
 img = cv.cvtColor(np.array(shot), cv.COLOR_BGRA2BGR)
 
 """tests"""
-# word_hunt = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/wordhunttest.png')
-# word_bite = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/wordbitetest.png')
-# anagrams = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/anagramstest.png')
+# word_hunt = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/test_screenshots/wordhunttest.png')
+# word_bite = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/test_screenshots/wordbitetest.png')
+# anagrams = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/test_screenshots/anagramstest.png')
 
 # img = word_hunt
 
