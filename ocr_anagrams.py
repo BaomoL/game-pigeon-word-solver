@@ -2,7 +2,7 @@ import cv2 as cv
 import numpy as np
 import mss, os, pyautogui, time
 from stencil import crop_stencils
-from anagrams_solver import solver
+from solvers import anagrams_solver
 from pynput import keyboard
 
 # capture screenshot 
@@ -170,7 +170,7 @@ def read_screen():
 
 letters, coords_dict, enter_button_coords = read_screen()
 
-words_list, tuple_list = solver(letters)
+words_list, tuple_list = anagrams_solver(letters)
 
 sorted_tuple = sorted(tuple_list, key=lambda t: len(t[0]), reverse=True)
 
@@ -200,8 +200,8 @@ for word, path in sorted_tuple:
 
     for position in path:
         pyautogui.click(*coords_dict[position])
-        time.sleep(0.05)
+        time.sleep(0.1)
 
     pyautogui.click(*enter_button_coords)
-    time.sleep(0.05)
+    time.sleep(0.1)
             

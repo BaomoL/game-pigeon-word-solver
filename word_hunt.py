@@ -1,5 +1,6 @@
-from word_hunt_solver import solver
+from solvers import word_hunt_solver
 from score import print_scores, score
+from samples import test_board
 
 print("Word Hunt Solver\n\nUse '#' for Pigeon Plus Boards")
 
@@ -35,6 +36,6 @@ for row in rows:
     print(' '.join(row))
 print()
 
-word_list, tuple_list = solver(board, column_num)
+word_list, tuple_list = word_hunt_solver(board, column_num)
 
 print_scores(*score(word_list))

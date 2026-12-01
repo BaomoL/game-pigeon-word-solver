@@ -2,7 +2,7 @@ import cv2 as cv
 import numpy as np
 import mss, os, math, pyautogui, time
 from stencil import crop_stencils
-from word_hunt_solver import solver
+from solvers import word_hunt_solver
 from pynput import keyboard
 
 # capture screenshot 
@@ -20,7 +20,7 @@ img = cv.cvtColor(np.array(shot), cv.COLOR_BGRA2BGR)
 # img = word_hunt
 
 # rescale image to 1080p
-
+ 
 img = cv.resize(img, (1920, 1080), interpolation=cv.INTER_AREA)
 
 copy = img.copy()
@@ -188,7 +188,7 @@ def read_screen():
 
 letters, coords_dict, columns = read_screen()
 
-words_list, tuple_list = solver(letters, columns)
+words_list, tuple_list = word_hunt_solver(letters, columns)
 
 sorted_tuple = sorted(tuple_list, key=lambda t: len(t[0]), reverse=True)
 
