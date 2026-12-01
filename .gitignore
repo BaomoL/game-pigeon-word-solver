@@ -1,1 +1,7 @@
 __pycache__/
+
+# test screenshots
+*test.png
+
+# personal dictionary (trie.py uses it instead of enable1.txt when present)
+wordlists/dictionary.txt
