@@ -1,5 +1,4 @@
 from trie import create_trie
-from score import score, print_scores
 from samples import test_board
 
 # trie between 3 and 7 long
