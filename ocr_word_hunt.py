@@ -5,6 +5,12 @@ from solvers import word_hunt_solver
 from ocr import filtered_contours, clean_crop, load_stencils, read_letter
 from pynput import keyboard
 
+# 1 second grace period
+
+print("Starting in 1 second")
+
+time.sleep(1)
+
 # capture screenshot 
 
 with mss.mss() as sct:
@@ -122,11 +128,6 @@ letters, coords_dict, columns = read_screen()
 words_list, tuple_list = word_hunt_solver(letters, columns)
 
 sorted_tuple = sorted(tuple_list, key=lambda t: len(t[0]), reverse=True)
-
-
-print("Starting in 1 second")
-
-time.sleep(1)
 
 start_time = time.perf_counter()
 # works for 79 seconds 

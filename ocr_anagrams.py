@@ -4,6 +4,13 @@ import mss, os, pyautogui, time
 from solvers import anagrams_solver
 from ocr import filtered_contours, clean_crop, load_stencils, read_letter
 from pynput import keyboard
+from score import print_scores, score
+
+# 1 second grace period
+
+print("Starting in 1 second")
+
+time.sleep(1)
 
 # capture screenshot 
 
@@ -99,17 +106,11 @@ def read_screen():
     enter_button_coords = enter_button(boxes)
     return letters, coords, enter_button_coords
 
-
 letters, coords_dict, enter_button_coords = read_screen()
 
 words_list, tuple_list = anagrams_solver(letters)
-
+print_scores(*score(words_list))
 sorted_tuple = sorted(tuple_list, key=lambda t: len(t[0]), reverse=True)
-
-
-print("Starting in 1 seconds")
-
-time.sleep(1)
 
 start_time = time.perf_counter()
 # works for 59 seconds 
@@ -132,8 +133,8 @@ for word, path in sorted_tuple:
 
     for position in path:
         pyautogui.click(*coords_dict[position])
-        time.sleep(0.1)
+        time.sleep(0.08)
 
     pyautogui.click(*enter_button_coords)
-    time.sleep(0.1)
+    time.sleep(0.08)
             
