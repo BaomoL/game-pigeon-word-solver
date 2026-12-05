@@ -1,6 +1,5 @@
 from solvers import word_hunt_solver
 from score import print_scores, score
-from samples import test_board
 
 print("Word Hunt Solver\n\nUse '#' for Pigeon Plus Boards")
 
@@ -17,7 +16,7 @@ while not row_num.isdigit():
 column_num = int(column_num)
 row_num = int(row_num)
 
-# take player input; anything that isn't exactly four letters gets rejected (uppercase is converted to lowercase)
+# take player input; anything that isn't letters (or '#') matching the column count gets rejected (uppercase is converted to lowercase)
 
 board = []
 rows = []

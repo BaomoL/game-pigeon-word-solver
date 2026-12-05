@@ -1,5 +1,5 @@
 from score import score, print_scores
-from anagrams_solver import solver
+from solvers import anagrams_solver
 
 print("Anagrams Solver\n")
 
@@ -16,5 +16,5 @@ while not (board.isalpha() and len(board) == length):
     board = input('Try again: ').lower()
 
 board = list(board)
-words_list, tuple_list = solver(board)
+words_list, tuple_list = anagrams_solver(board)
 print_scores(*score(words_list))

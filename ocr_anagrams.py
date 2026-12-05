@@ -1,27 +1,28 @@
 import cv2 as cv
 import numpy as np
 import mss, os, pyautogui, time
-from stencil import crop_stencils
 from solvers import anagrams_solver
+from ocr import filtered_contours, clean_crop, load_stencils, read_letter
 from pynput import keyboard
 
 # capture screenshot 
 
 with mss.mss() as sct:
-    shot = sct.grab(sct.monitors[1])
+    monitor = sct.monitors[1]
+    shot = sct.grab(monitor)
 
 img = cv.cvtColor(np.array(shot), cv.COLOR_BGRA2BGR)
 
-"""tests"""
-# word_hunt = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/test_screenshots/wordhunttest.png')
-# word_bite = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/test_screenshots/wordbitetest.png')
-# anagrams = cv.imread('/Users/bob/Documents/Github/word-hunt-solver/test_screenshots/anagramstest.png')
+# for debugging only, don't touch
+# word_hunt = cv.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_screenshots', 'wordhunttest.png'))
+# word_bite = cv.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_screenshots', 'wordbitetest.png'))
+# anagrams = cv.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_screenshots', 'anagramstest.png'))
 
 # img = word_hunt
 
-# rescale image to 1080p
-
-img = cv.resize(img, (1920, 1080), interpolation=cv.INTER_AREA)
+# match the screen-point size pyautogui clicks in
+screen_w, screen_h = pyautogui.size()
+img = cv.resize(img, (screen_w, screen_h), interpolation=cv.INTER_AREA)
 
 copy = img.copy()
 
@@ -39,82 +40,13 @@ mask = cv.inRange(hsv, (10, 50, 180), (30, 150, 255))
 
 contours, hierarchy = cv.findContours(mask, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)
 
-# filter down to only the boxes for the game
-
-def filtered_contours(contours):
-
-    boxes = []
-    for contour in contours:
-        x, y, w, h = cv.boundingRect(contour)
-        if 50 < w < 100 and 50 < h < 100 and 0.8 < w / h < 1.25:
-            boxes.append((x, y, w, h))
-
-    return boxes
-
-# crops each letter box
-
-def clean_crop(mask, box):
-    x, y, w, h = box
-
-    # crop the tile, trimming the edges
-    margin = int(w * 0.1)
-    tile = mask[y + margin : y + h - margin, x + margin : x + w - margin]
-
-    # make the letter white and the background black
-    tile = cv.bitwise_not(tile)
-
-    # crop tightly around the letter
-    points = cv.findNonZero(tile)
-    if points is None:
-        return None
-    lx, ly, lw, lh = cv.boundingRect(points)
-    letter = tile[ly : ly + lh, lx : lx + lw]
-
-    # pad the shorter side with black so it becomes a square
-    size = max(lw, lh)
-    top = (size - lh) // 2
-    bottom = size - lh - top
-    left = (size - lw) // 2
-    right = size - lw - left
-    letter = cv.copyMakeBorder(letter, top, bottom, left, right, cv.BORDER_CONSTANT, value=0)
-
-    # resize to a standard size
-    letter = cv.resize(letter, (32, 32), interpolation=cv.INTER_NEAREST)
-
-    return letter
 
 def anagrams_organize_boxes(boxes):
     # all tiles are in one row, so just sort left to right by x
     return sorted(boxes, key=lambda box: box[0])
 
-# load stencils into a dictionary
-
-def load_stencils(folder):
-    stencils = {}
-    for filename in os.listdir(folder):
-        if filename.endswith(".png"):
-            letter = filename[:-4]  # "A.png" -> "A"
-            path = os.path.join(folder, filename)
-            stencils[letter] = cv.imread(path, cv.IMREAD_GRAYSCALE)
-    return stencils
-
-# read letters and compare to stencil to find match
-
-def read_letter(crop, stencils):
-    best_letter = "?"
-    best_score = float("inf")
-
-    for letter, stencil in stencils.items():
-        score = cv.absdiff(crop, stencil).mean()  # lower = more similar
-        if score < best_score:
-            best_score = score
-            best_letter = letter
-
-    return best_letter
-
-
 # organizes anagram boxes into a letter list and a dictionary of
-# position in the row -> center point in 1080p pixels
+# position in the row -> center point in pixels
 def create_lists(boxes, mask, stencils):
     final_letter_list = []
     coordinates = {}
@@ -156,7 +88,7 @@ def read_screen():
     # first filter boxes
     boxes = filtered_contours(contours)
     # then grab stencils
-    stencils = load_stencils("/Users/bob/Documents/Github/word-hunt-solver/stencils")
+    stencils = load_stencils(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stencils'))
 
     # organized boxes by x then y
     boxes = anagrams_organize_boxes(boxes)

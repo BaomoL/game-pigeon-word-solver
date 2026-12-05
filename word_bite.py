@@ -1,5 +1,4 @@
 from score import score, print_scores
-from samples import test_board
 from solvers import word_bites_solver
 
 print("Word Bites Solver\n\nSeparate entries using commas\nPress enter on a blank line to return to the previous line\n")
