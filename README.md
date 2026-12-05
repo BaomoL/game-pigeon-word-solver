@@ -1,6 +1,6 @@
 # Game Pigeon Word Games Solver
 
-Never lose a GamePigeon word game again! Solvers for Word Hunt, Anagrams and Word Bites, plus bots that read your screen and play for you.
+Never lose a Game Pigeon word game again! Solvers for Word Hunt, Anagrams and Word Bites, plus bots that read your screen and play for you.
 
 <p align="center">
   <img width="300" alt="Word Hunt Bot Demo" src="https://github.com/user-attachments/assets/64a6a3d0-0746-4c06-9641-38a3a83e0871" />
@@ -53,13 +53,13 @@ On macOS, the app you run Python from (Terminal, VS Code, etc.) needs Screen Rec
 ## Usage
 
 ```bash
-git clone https://github.com/BaomoL/word-hunt-solver.git
-cd word-hunt-solver
+git clone https://github.com/BaomoL/game-pigeon-word-solver.git
+cd game-pigeon-word-solver
 ```
 
 On Windows, use `python` instead of `python3`.
 
-### Word Hunt
+### Word Hunt (# = blank space for Game Pigeon Plus boards)
 
 ```bash
 python3 word_hunt.py
