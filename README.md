@@ -7,7 +7,6 @@ Solvers for three GamePigeon word games (**Word Hunt**, **Anagrams** and **Word 
 </p>
 
 *The screen-reading bot playing a 5x5 Word Hunt board on its own*
-<img width="379" height="642" alt="Word Hunt Bot Demo" src="https://github.com/user-attachments/assets/64a6a3d0-0746-4c06-9641-38a3a83e0871" />
 
 ## Features
 
