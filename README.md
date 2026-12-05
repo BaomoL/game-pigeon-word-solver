@@ -1,6 +1,6 @@
-# Game Pigeon Word Games Solver
+# GamePigeon Word Games Solver
 
-Never lose a Game Pigeon word game again! Solvers for Word Hunt, Anagrams and Word Bites, plus bots that read your screen and play for you.
+Never lose a GamePigeon word game again! Solvers for Word Hunt, Anagrams and Word Bites, plus bots that read your screen and play for you.
 
 <p align="center">
   <img width="300" alt="Word Hunt Bot Demo" src="https://github.com/user-attachments/assets/64a6a3d0-0746-4c06-9641-38a3a83e0871" />
@@ -58,7 +58,7 @@ cd game-pigeon-word-solver
 On Windows, use `python` instead of `python3`.
 
 ### Word Hunt 
-(# = blank space for Game Pigeon Plus boards)
+(# = blank space for GamePigeon Plus boards)
 
 ```bash
 python3 word_hunt.py
