@@ -8,8 +8,6 @@ Never lose a Game Pigeon word game again! Solvers for Word Hunt, Anagrams and Wo
   <img width="300" alt="Anagrams Bot Demo" src="https://github.com/user-attachments/assets/78de35d8-d852-4fa7-b95d-c0384b77f9a2" />
 </p>
 
-<p align="center"><i>The screen-reading bots playing 5x5 Word Hunt (left) and 7-letter Anagrams (right)</i></p>
-
 ## Features
 
 - Word Hunt: finds every word on a board of any size (4x4, 5x5 and others), including Pigeon Plus boards that have blank tiles
