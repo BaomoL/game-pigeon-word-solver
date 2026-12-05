@@ -2,18 +2,13 @@
 
 Solvers for all three GamePigeon Word Games, plus screen-reading bots that take a screenshot, read the board, and play Word Hunt and Anagrams automatically.
 
-<div align="center">
-<table>
-  <tr>
-    <th>5x5 Word Hunt</th>
-    <th>7-Letter Anagrams</th>
-  </tr>
-  <tr>
-    <td><img width="300" alt="Word Hunt Bot Demo" src="https://github.com/user-attachments/assets/64a6a3d0-0746-4c06-9641-38a3a83e0871" /></td>
-    <td><img width="300" alt="Anagrams Bot Demo" src="https://github.com/user-attachments/assets/78de35d8-d852-4fa7-b95d-c0384b77f9a2" /></td>
-  </tr>
-</table>
-</div>
+<p align="center">
+  <img width="300" alt="Word Hunt Bot Demo" src="https://github.com/user-attachments/assets/64a6a3d0-0746-4c06-9641-38a3a83e0871" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img width="300" alt="Anagrams Bot Demo" src="https://github.com/user-attachments/assets/78de35d8-d852-4fa7-b95d-c0384b77f9a2" />
+</p>
+
+<p align="center"><i>The screen-reading bots playing 5x5 Word Hunt (left) and 7-letter Anagrams (right)</i></p>
 
 ## Features
 
