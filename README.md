@@ -59,7 +59,8 @@ cd game-pigeon-word-solver
 
 On Windows, use `python` instead of `python3`.
 
-### Word Hunt (# = blank space for Game Pigeon Plus boards)
+### Word Hunt 
+(# = blank space for Game Pigeon Plus boards)
 
 ```bash
 python3 word_hunt.py
