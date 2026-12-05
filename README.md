@@ -89,8 +89,8 @@ These bots are made for playing on a Mac with iPhone Mirroring.
 3. Run the bot for your game:
 
    ```bash
-   python3 ocr_word_hunt.py   # Word Hunt
-   python3 ocr_anagrams.py    # Anagrams
+   python3 ocr_word_hunt.py
+   python3 ocr_anagrams.py
    ```
 
 4. Within 1 second, click into the iPhone Mirroring window so it's in front and the whole board is fully visible. The bot takes its screenshot after one second, so the board has to be showing by then.
