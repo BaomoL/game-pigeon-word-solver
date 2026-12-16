@@ -10,7 +10,7 @@ Never lose a GamePigeon word game again! Solvers for Word Hunt, Anagrams and Wor
 
 ## Features
 
-- Word Hunt: finds every word on all 4 boards: 4x4, 5x5, and the Pigeon Plus O and X boards that have blank spaces (the text solver also accepts any custom grid size)
+- Word Hunt: finds every word on all 4 boards: 4x4, 5x5, and the PigeonPlus O and X boards that have blank spaces (the text solver also accepts any custom grid size)
 - Anagrams: finds every word you can make from a row of letters
 - Word Bites: finds every word you can build from horizontal, vertical and single-letter pieces
 - Screen-reading bots for Word Hunt and Anagrams: they detect the tiles, read each letter, then drag or click through every word, longest first. The Word Hunt bot works on all 4 boards and detects which one you're playing automatically
