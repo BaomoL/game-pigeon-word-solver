@@ -10,10 +10,10 @@ Never lose a GamePigeon word game again! Solvers for Word Hunt, Anagrams and Wor
 
 ## Features
 
-- Word Hunt: finds every word on a board of any size (4x4, 5x5 and others), including Pigeon Plus boards that have blank tiles
+- Word Hunt: finds every word on all 4 boards: 4x4, 5x5, and the Pigeon Plus O and X boards that have blank spaces (the text solver also accepts any custom grid size)
 - Anagrams: finds every word you can make from a row of letters
 - Word Bites: finds every word you can build from horizontal, vertical and single-letter pieces
-- Screen-reading bots for Word Hunt and Anagrams: they detect the tiles, read each letter, then drag or click through every word, longest first
+- Screen-reading bots for Word Hunt and Anagrams: they detect the tiles, read each letter, then drag or click through every word, longest first. The Word Hunt bot works on all 4 boards and detects which one you're playing automatically
 - Every word is ranked by its in-game point value
 
 ## How it works
@@ -32,7 +32,16 @@ As soon as the letters so far aren't the start of any real word, that path is dr
 
 1. Capture: the bot takes a screenshot and scales it to the screen size that pyautogui clicks in, so it works on Retina and non-Retina displays.
 2. Find the tiles: the image is converted to HSV and masked to the wood-grain tile color. Contours of that mask give a box for each tile. Boxes that aren't roughly square, or that are far from the median tile size, are thrown out.
-3. Order the tiles: boxes are grouped into rows by their y position, then sorted left to right. For Word Hunt the grid size comes from the number of tiles (16 tiles makes a 4x4 board, 25 makes a 5x5), so the bot works on any square board with no setup.
+3. Order the tiles: boxes are grouped into rows by their y position, then sorted left to right. For Word Hunt the bot then works out which board it's on from the number of tiles, with no setup needed:
+
+   | Tiles | Board |
+   | --- | --- |
+   | 16 | 4x4 |
+   | 25 | 5x5 |
+   | 20 | O shape (5x5 with blank spaces) |
+   | 21 | X shape (5x5 with blank spaces) |
+
+   For the O and X boards, a blank (`#`) is inserted at each empty spot so the board fills a full 5x5 grid and every tile keeps its correct row and column. The solver never builds a word through a blank. If the tile count doesn't match one of these boards, the tiles weren't read correctly, so the bot stops instead of guessing.
 4. Read the letters: each tile is cropped, trimmed to the letter, padded to a square, and scaled to 32×32. It's then compared with a stencil image for each letter A–Z (in `stencils/`), and the closest match wins.
 5. Play: the solver runs on the letters it read. The bot then plays words from longest to shortest: it drags through the tiles in Word Hunt, and in Anagrams it clicks each tile and then Enter. It stops when the round timer is about to run out (79 s for Word Hunt, 59 s for Anagrams).
 
@@ -57,8 +66,9 @@ cd game-pigeon-word-solver
 
 On Windows, use `python` instead of `python3`.
 
-### Word Hunt 
-(# = blank space for GamePigeon Plus boards)
+### Word Hunt
+
+Works on all 4 boards. Enter the number of columns and rows, then type each row. For an O or X board, enter 5 columns and 5 rows, and type `#` for each blank space.
 
 ```bash
 python3 word_hunt.py
