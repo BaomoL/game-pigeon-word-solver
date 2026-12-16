@@ -24,7 +24,7 @@ while i < len(kinds):
 
         pieces = parse(raw)
         if pieces and all(p.isalpha() and len(p) == size for p in pieces):
-            board[kind] = pieces
+            board[kind] = (pieces, (0, 0))
             i += 1
             break
 

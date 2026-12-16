@@ -1,9 +1,10 @@
 import cv2 as cv
 import numpy as np
-import mss, os, math, pyautogui, time
+import mss, os, pyautogui, time
 from solvers import word_hunt_solver
 from ocr import filtered_contours, clean_crop, load_stencils, read_letter
 from pynput import keyboard
+from score import print_scores, score
 
 # 1 second grace period
 
@@ -86,18 +87,21 @@ def create_lists(boxes, mask, stencils, columns):
     board_x, board_y = 1, 1
 
     for box in boxes:
-        x, y, w, h = box
-        center = (x + w // 2, y + h // 2)
+        if box:
+            x, y, w, h = box
+            center = (x + w // 2, y + h // 2)
 
-        crop = clean_crop(mask, box)
-        if crop is None:
-            letter = "?"
+            crop = clean_crop(mask, box)
+            if crop is None:
+                letter = "?"
+            else:
+                letter = read_letter(crop, stencils)
+
+            final_letter_list.append(letter.lower())
+
+            coordinates[(board_x, board_y)] = center
         else:
-            letter = read_letter(crop, stencils)
-
-        final_letter_list.append(letter.lower())
-
-        coordinates[(board_x, board_y)] = center
+            final_letter_list.append('#')
 
         # move to the next spot, move to next row at end of a row
         board_x += 1
@@ -116,16 +120,47 @@ def read_screen():
     # organized boxes by x then y
     boxes = word_hunt_organize_boxes(boxes)
 
-    columns = round(math.sqrt(len(boxes)))
+    if len(boxes) == 16:
+        columns = 4
 
-    # grab letters list and coordinates list returned as final letter list, coordinates
+    # 20 means it is an O shape
+    elif len(boxes) == 20:
+        new_boxes = []
+        columns = 5
+        while boxes:
+            if len(new_boxes) in (0, 4, 12, 20, 24):
+                new_boxes.append(None)
+            else:
+                new_boxes.append(boxes.pop(0))
+        new_boxes.append(None)
+        boxes = new_boxes
+
+    # 21 means it is an X shape
+    elif len(boxes) == 21:
+        new_boxes = []
+        columns = 5
+        while boxes:
+            if len(new_boxes) in (2, 10, 14, 22):
+                new_boxes.append(None)
+            else:
+                new_boxes.append(boxes.pop(0))
+        boxes = new_boxes
+    elif len(boxes) == 25:
+        columns = 5
+    else:
+        print("an error occured.")
 
     letters, coords = create_lists(boxes, mask, stencils, columns)
+
+
+
     return letters, coords, columns
 
 letters, coords_dict, columns = read_screen()
 
 words_list, tuple_list = word_hunt_solver(letters, columns)
+
+print_scores(*score(words_list))
 
 sorted_tuple = sorted(tuple_list, key=lambda t: len(t[0]), reverse=True)
 
